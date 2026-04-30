@@ -32,8 +32,8 @@ Automatically filters for Brazil-friendly positions and ranks results by how wel
 ### 1. Get the project
 
 ```bash
-git clone <your-repo-url>
-cd find-my-dream-job
+git clone git@github.com:berzhuger/find-remote-job.git
+cd find-remote-job
 ```
 
 ### 2. Install backend dependencies
