@@ -1,0 +1,65 @@
+/* ── Progress track ──────────────────────────────── */
+.scraping-banner {
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+}
+
+.scraping-track {
+  height: 3px;
+  background: var(--border);
+  overflow: hidden;
+}
+
+@keyframes slide {
+  0%   { transform: translateX(-100%); }
+  50%  { transform: translateX(0%);    }
+  100% { transform: translateX(100%);  }
+}
+
+.scraping-bar {
+  height: 100%;
+  width: 40%;
+  background: linear-gradient(90deg, var(--primary), #a78bfa);
+  animation: slide 1.6s ease-in-out infinite;
+}
+
+/* ── Body row ─────────────────────────────────────── */
+.scraping-body {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 24px;
+  font-size: 13px;
+  color: var(--text-muted);
+}
+
+/* ── Animated dots ───────────────────────────────── */
+@keyframes blink {
+  0%, 80%, 100% { opacity: 0.2; transform: scale(0.8); }
+  40%           { opacity: 1;   transform: scale(1);   }
+}
+
+.scraping-dots {
+  display: flex;
+  gap: 4px;
+  flex-shrink: 0;
+}
+
+.scraping-dots span {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--primary);
+  animation: blink 1.2s ease-in-out infinite;
+}
+.scraping-dots span:nth-child(2) { animation-delay: 0.2s; }
+.scraping-dots span:nth-child(3) { animation-delay: 0.4s; }
+
+/* ── Text ────────────────────────────────────────── */
+.scraping-msg  { color: var(--text-strong); font-weight: 500; }
+.scraping-note {
+  margin-left: auto;
+  font-size: 11px;
+  opacity: 0.5;
+  white-space: nowrap;
+}

@@ -1,0 +1,29 @@
+:root {
+  --bg:           #0f172a;
+  --surface:      #1e293b;
+  --surface-alt:  #0f172a;
+  --border:       #334155;
+  --text:         #cbd5e1;
+  --text-strong:  #f1f5f9;
+  --text-muted:   #64748b;
+  --primary:      #6366f1;
+  --primary-hover:#4f46e5;
+  --green:        #22c55e;
+  --font: system-ui, "Segoe UI", Roboto, sans-serif;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font);
+  font-size: 14px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+#root { min-height: 100vh; }
+
+a { color: inherit; text-decoration: none; }
+button { font-family: inherit; }
