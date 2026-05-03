@@ -15,6 +15,17 @@ _REJECT = [
     r"\bsecurity clearance\b",
 ]
 
+# Countries whose jobs should never appear. Matched against the location field only
+# (not the description), so a job mentioning "offices in India" won't be rejected).
+# A location like "Remote - India" is NOT blocked because it contains "remote".
+_BLOCKED_COUNTRIES = [
+    "india",
+    "pakistan",
+    "bangladesh",
+    "philippines",
+    "nigeria",
+]
+
 _ACCEPT = [
     r"\bworldwide\b",
     r"\bglobal(ly)?\b",
@@ -28,39 +39,17 @@ _ACCEPT = [
     r"\bbrazil\b",
 ]
 
-_PYTHON_SIGNALS = [
-    "python",
-    "fastapi",
-    "django",
-    "flask",
-    "aiohttp",
-    "sqlalchemy",
-    "microservices",
-    "micro-services",
-    " api ",
-    "rest api",
-    "graphql",
-    "backend",
-    "back-end",
-    "back end",
-    "web developer",
-    "fullstack",
-    "full-stack",
-    "docker",
-    "kubernetes",
-    "k8s",
-    "aws",
-    "gcp",
-    "azure",
-    "postgres",
-    "postgresql",
-    "redis",
-    "celery",
-    "pytest",
-    "asyncio",
-    "pydantic",
-    "data engineer",
-]
+_GENERIC_REMOTE_LOCATIONS = {"", "remote", "worldwide", "anywhere", "global"}
+_REMOTE_WORDS = re.compile(r"\b(remote|worldwide|anywhere|global)\b", re.I)
+
+
+def _location_is_blocked(location: str) -> bool:
+    """Return True if the location field exclusively names a blocked country."""
+    loc = location.lower().strip()
+    # If the location also contains a remote/worldwide indicator, it's open to all.
+    if _REMOTE_WORDS.search(loc):
+        return False
+    return any(re.search(rf"\b{re.escape(c)}\b", loc) for c in _BLOCKED_COUNTRIES)
 
 
 def is_brazil_friendly(job: dict) -> bool:
@@ -72,23 +61,26 @@ def is_brazil_friendly(job: dict) -> bool:
         if re.search(pattern, text, re.I):
             return False
 
+    if _location_is_blocked(location):
+        return False
+
     for pattern in _ACCEPT:
         if re.search(pattern, text, re.I):
             return True
 
     # No explicit restriction — assume OK if location is blank or generic
-    return location.strip() in ("", "remote", "worldwide", "anywhere", "global")
+    return location.strip() in _GENERIC_REMOTE_LOCATIONS
 
 
-def compute_relevance(job: dict) -> float:
+def compute_relevance(job: dict, signals: list[str] = ()) -> float:
     tags = job.get("tags", [])
     tags_text = " ".join(tags) if isinstance(tags, list) else ""
     text = f"{job.get('title', '')} {job.get('description', '')} {tags_text}".lower()
-    return float(sum(1 for signal in _PYTHON_SIGNALS if signal in text))
+    return float(sum(1 for s in signals if s in text))
 
 
-def enrich(jobs: list[dict]) -> list[dict]:
+def enrich(jobs: list[dict], signals: list[str] = ()) -> list[dict]:
     for job in jobs:
         job["brazil_friendly"] = is_brazil_friendly(job)
-        job["relevance_score"] = compute_relevance(job)
+        job["relevance_score"] = compute_relevance(job, signals)
     return jobs

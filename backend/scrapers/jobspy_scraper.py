@@ -27,7 +27,7 @@ def _build_salary(row) -> str:
         return ""
 
 
-def scrape() -> list[dict]:
+def scrape(search_terms: list[str] | None = None) -> list[dict]:
     # Import here so missing package doesn't break other scrapers
     try:
         from jobspy2 import scrape_jobs
@@ -35,10 +35,11 @@ def scrape() -> list[dict]:
         print("[jobspy] jobspy2 not installed — skipping")
         return []
 
+    terms = search_terms if search_terms is not None else SEARCH_TERMS
     seen_urls: set[str] = set()
     jobs: list[dict] = []
 
-    for term in SEARCH_TERMS:
+    for term in terms:
         try:
             df = scrape_jobs(
                 site_name=["linkedin", "indeed"],

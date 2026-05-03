@@ -42,9 +42,15 @@ export default function Filters({ filters, onChange, stats }) {
         <label className="filter-label">Status</label>
         <button
           className={`toggle-btn ${filters.appliedOnly ? "active active-applied" : ""}`}
-          onClick={() => onChange({ ...filters, appliedOnly: !filters.appliedOnly })}
+          onClick={() => onChange({ ...filters, appliedOnly: !filters.appliedOnly, hideApplied: false })}
         >
           ✓ Applied only {stats?.applied > 0 ? `(${stats.applied})` : ""}
+        </button>
+        <button
+          className={`toggle-btn ${filters.hideApplied ? "active active-warn" : ""}`}
+          onClick={() => onChange({ ...filters, hideApplied: !filters.hideApplied, appliedOnly: false })}
+        >
+          {filters.hideApplied ? "○ Applied hidden" : "○ Hide applied"}
         </button>
         <button
           className={`toggle-btn ${!filters.hideIrrelevant ? "active active-warn" : ""}`}
@@ -78,7 +84,7 @@ export default function Filters({ filters, onChange, stats }) {
 
       <button
         className="reset-btn"
-        onClick={() => onChange({ brazilFriendly: null, source: "", keyword: "", hideIrrelevant: true, appliedOnly: false })}
+        onClick={() => onChange({ brazilFriendly: null, source: "", keyword: "", hideIrrelevant: true, hideApplied: false, appliedOnly: false })}
       >
         Reset filters
       </button>

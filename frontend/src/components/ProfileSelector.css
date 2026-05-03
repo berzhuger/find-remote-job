@@ -1,0 +1,134 @@
+.ps { display: flex; flex-direction: column; gap: 10px; }
+
+.ps-header { display: flex; flex-direction: column; gap: 6px; }
+
+.ps-label {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-strong);
+}
+
+.ps-controls {
+  display: flex;
+  gap: 4px;
+  align-items: center;
+}
+
+.ps-select {
+  flex: 1;
+  padding: 7px 8px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: var(--surface-alt);
+  color: var(--text-strong);
+  font-size: 13px;
+  font-family: inherit;
+  cursor: pointer;
+  outline: none;
+  transition: border-color 0.15s;
+  min-width: 0;
+}
+.ps-select:focus  { border-color: var(--primary); }
+.ps-select:disabled { opacity: 0.55; cursor: not-allowed; }
+
+.ps-icon-btn {
+  width: 30px;
+  height: 30px;
+  flex-shrink: 0;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: var(--surface-alt);
+  color: var(--text-muted);
+  font-size: 14px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: color 0.15s, border-color 0.15s;
+}
+.ps-icon-btn:hover           { color: var(--text-strong); border-color: var(--text-muted); }
+.ps-icon-btn--add            { font-size: 20px; }
+
+/* ── Edit form ───────────────────────────────────────── */
+.ps-form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 12px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: var(--surface-alt);
+}
+
+.ps-field { display: flex; flex-direction: column; gap: 4px; }
+
+.ps-field-label {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--text-strong);
+}
+
+.ps-hint { font-weight: 400; color: var(--text-muted); }
+
+.ps-input {
+  padding: 6px 8px;
+  border-radius: 6px;
+  border: 1px solid var(--border);
+  background: var(--bg);
+  color: var(--text-strong);
+  font-size: 13px;
+  font-family: inherit;
+  outline: none;
+  transition: border-color 0.15s;
+}
+.ps-input:focus { border-color: var(--primary); }
+
+.ps-textarea {
+  padding: 6px 8px;
+  border-radius: 6px;
+  border: 1px solid var(--border);
+  background: var(--bg);
+  color: var(--text-strong);
+  font-size: 12px;
+  font-family: "Consolas", "Fira Mono", monospace;
+  line-height: 1.55;
+  outline: none;
+  resize: vertical;
+  transition: border-color 0.15s;
+}
+.ps-textarea:focus { border-color: var(--primary); }
+.ps-textarea::placeholder { color: var(--text-muted); }
+
+.ps-actions { display: flex; gap: 6px; }
+
+.ps-btn {
+  flex: 1;
+  padding: 6px 0;
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: 500;
+  font-family: inherit;
+  cursor: pointer;
+  transition: background 0.15s, border-color 0.15s;
+}
+
+.ps-btn--save {
+  background: var(--primary);
+  border: 1px solid var(--primary);
+  color: #fff;
+}
+.ps-btn--save:hover { background: var(--primary-hover); border-color: var(--primary-hover); }
+
+.ps-btn--cancel {
+  background: transparent;
+  border: 1px solid var(--border);
+  color: var(--text-muted);
+}
+.ps-btn--cancel:hover { border-color: var(--text-muted); color: var(--text-strong); }
+
+.ps-btn--delete {
+  background: transparent;
+  border: 1px solid #ef4444;
+  color: #ef4444;
+}
+.ps-btn--delete:hover { background: rgba(239, 68, 68, 0.1); }

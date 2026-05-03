@@ -96,6 +96,12 @@
   overflow-y: auto;
 }
 
+.sidebar-divider {
+  height: 1px;
+  background: var(--border);
+  margin: 16px -16px;
+}
+
 /* ── Main content ────────────────────────────────── */
 .main {
   flex: 1;
@@ -137,3 +143,46 @@
 @keyframes spin { to { transform: rotate(360deg); } }
 .spin { display: inline-block; animation: spin 1s linear infinite; }
 .spin-lg { font-size: 28px; }
+
+/* ── Pagination ──────────────────────────────────── */
+.pagination {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  margin-top: 28px;
+  padding-bottom: 24px;
+  flex-wrap: wrap;
+}
+
+.page-btn {
+  min-width: 36px;
+  height: 36px;
+  padding: 0 12px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  font-size: 13px;
+  font-family: inherit;
+  cursor: pointer;
+  transition: border-color 0.15s, background 0.15s, color 0.15s;
+  white-space: nowrap;
+}
+.page-btn:hover:not(:disabled):not(.page-active) {
+  border-color: var(--primary);
+  color: var(--text-strong);
+}
+.page-btn:disabled { opacity: 0.35; cursor: not-allowed; }
+.page-active {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: #fff;
+  font-weight: 600;
+}
+.page-ellipsis {
+  color: var(--text-muted);
+  padding: 0 4px;
+  font-size: 14px;
+  line-height: 36px;
+}
